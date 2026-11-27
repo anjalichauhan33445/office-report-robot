@@ -11,4 +11,10 @@ for path in sorted(SALES_FOLDER.glob("*.xlsx")):
     tables.append(table)
 
 all_tables = pl.concat(tables) 
-# all_tables.write_excel('sales/all_tables.xlsx')
+
+all_tables = all_tables.with_columns(Revenue = pl.col('Units')*pl.col('Unit Price'))
+revenue_region = all_tables.group_by('Region').agg(pl.col('Units','Revenue').sum())
+revenue_region = revenue_region.sort('Revenue',descending = True)
+revenue_product = all_tables.group_by('Product').agg(pl.col('Units','Revenue').sum())
+revenue_product = revenue_product.sort('Revenue',descending = True)
+print(revenue_product)
