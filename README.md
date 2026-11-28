@@ -49,8 +49,8 @@ OfficeReportRobot/
 #### 1. Clone the repository**
 
 ```bash
-git clone https://github.com/anjalichauhan33445/OfficeReportRobot.git
-cd OfficeReportRobot
+git clone https://github.com/anjalichauhan33445/office-report-robot.git
+cd office-report-robot
 ```
 
 #### 2. Install dependencies
