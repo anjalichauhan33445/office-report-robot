@@ -23,7 +23,7 @@ revenue_region = all_tables.group_by('Region').agg(pl.col('Units','Revenue').sum
 revenue_region = revenue_region.sort('Revenue',descending = True)
 revenue_product = all_tables.group_by('Product').agg(pl.col('Units','Revenue').sum())
 revenue_product = revenue_product.sort('Revenue',descending = True)
-
+print(revenue_product)
 
 # creating the graph
 bar = plt.bar(revenue_region['Region'],revenue_region['Revenue'])
@@ -34,7 +34,9 @@ plt.xlabel('Region')
 plt.gca().yaxis.set_major_formatter('{x:,.0f}')
 plt.gca().spines[['top','right']].set_visible(False)
 plt.tight_layout()
-plt.savefig(OUTPUT_FOLDER/'revenue_by_region.png')
+
+chart_path = OUTPUT_FOLDER/'revenue_by_region.png'
+plt.savefig(chart_path)
 
 
 # creating PDF
@@ -59,7 +61,7 @@ pdf.cell(text = "Revenue by Region",new_x="LMARGIN",new_y="NEXT")
 pdf.ln(2)
 
 
-# creating pdf table
+# creating pdf table (revenue by region)
 pdf.set_font(family="Helvetica", size=11)
 with pdf.table(text_align = ('LEFT', 'RIGHT', 'RIGHT')) as pdf_table:
     header = pdf_table.row()
@@ -69,6 +71,28 @@ with pdf.table(text_align = ('LEFT', 'RIGHT', 'RIGHT')) as pdf_table:
         row = pdf_table.row()
         row.cell(str(name))
         row.cell(str(unit))
-        row.cell(str(revenue))
+        row.cell(str(f"{revenue: ,.2f}"))
 
+pdf.ln(8)
+
+# display chart in the pdf
+pdf.image(chart_path,w=pdf.epw, h=120,keep_aspect_ratio=True)
+
+
+pdf.set_font(family="Helvetica", style='B', size=14)
+pdf.cell(text = "Revenue by Product",new_x="LMARGIN",new_y="NEXT")
+pdf.ln(2)
+
+
+# revenue by product
+pdf.set_font(family="Helvetica", size=11)
+with pdf.table(text_align = ('LEFT', 'RIGHT', 'RIGHT')) as pdf_table:
+    header = pdf_table.row()
+    for name in revenue_product.columns:
+        header.cell(text = name)
+    for name, unit,revenue in revenue_product.iter_rows():
+        row = pdf_table.row()
+        row.cell(str(name))
+        row.cell(str(unit))
+        row.cell(str(f"{revenue: ,.2f}"))
 pdf.output('output/report.pdf')
