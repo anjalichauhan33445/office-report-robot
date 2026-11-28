@@ -3,6 +3,7 @@ import pathlib
 import matplotlib.pyplot as plt
 from fpdf import FPDF
 from datetime import date
+import emailer
 
 SALES_FOLDER = pathlib.Path('sales')
 OUTPUT_FOLDER = pathlib.Path('output')
@@ -23,7 +24,6 @@ revenue_region = all_tables.group_by('Region').agg(pl.col('Units','Revenue').sum
 revenue_region = revenue_region.sort('Revenue',descending = True)
 revenue_product = all_tables.group_by('Product').agg(pl.col('Units','Revenue').sum())
 revenue_product = revenue_product.sort('Revenue',descending = True)
-print(revenue_product)
 
 # creating the graph
 bar = plt.bar(revenue_region['Region'],revenue_region['Revenue'])
@@ -95,4 +95,20 @@ with pdf.table(text_align = ('LEFT', 'RIGHT', 'RIGHT')) as pdf_table:
         row.cell(str(name))
         row.cell(str(unit))
         row.cell(str(f"{revenue: ,.2f}"))
-pdf.output('output/report.pdf')
+
+
+pdf_path = pathlib.Path('output/report.pdf')        
+pdf.output(pdf_path)
+
+# send mail 
+mail_receiver = emailer.EMAIL_ADDRESS
+body = """
+Hi,
+The Weekly Sales Report is Attached.
+Thank You!
+"""
+emailer.send_email(to=mail_receiver, subject=title, body=body,attachment=pdf_path)
+
+
+
+
