@@ -49,7 +49,7 @@ OfficeReportRobot/
 #### 1. Clone the repository**
 
 ```bash
-git clone https://github.com/anjalichauhan22/OfficeReportRobot.git
+git clone https://github.com/anjalichauhan33445/OfficeReportRobot.git
 cd OfficeReportRobot
 ```
 
@@ -79,7 +79,7 @@ Use a Google App Password instead of your regular Gmail password. Never commit `
 Place Excel workbooks inside `sales/`. Each workbook must contain:
 
 | Column | Description |
-|:---|:---|
+| :--- | :--- |
 | Date | Sales transaction date |
 | Region | Sales region |
 | Product | Product name |
