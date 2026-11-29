@@ -1,4 +1,4 @@
-# OfficeReportRobot
+# Office Report Robot
 
 **Automated weekly sales reporting using Python.**
 
